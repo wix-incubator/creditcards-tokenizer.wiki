@@ -9,12 +9,12 @@ Where `encodedParams` is a Base64 encoded stringified JSON object that includes 
 * **locale** [string] - Locale in Java locale format (e.g., "en_US")
 * **theme** [string] - Color theme (possible values: *dark*, *light*)
 * **isMobile** [boolean] - If set to true will display a mobile friendly UI
-* **focusOnMount** [boolean] - If the to true will set focus on the first input field once the form is mounted
+* **focusOnMount** [boolean] - If set to true will set focus on the first input field once the form is mounted
 * **spinnerRadius** [number] - Radius of loading spinner
 
 ### Payment Method Fields
 
-Specifing one (or more) of the following fields in the **fields** param will render the appropriate input field in the credit card form:
+Specifying one (or more) of the following fields in the **fields** param will render the appropriate input field in the credit card form:
 
 * holderId
 * holderName
@@ -24,7 +24,7 @@ Specifing one (or more) of the following fields in the **fields** param will ren
 
 ### Supported Networks
 
-By specifying one (or more) of the following networkds in the **networks** param, the form will approve cards whose number follows the network's vard schema (and display the network's icon in the supported cards list, above the form):
+By specifying one (or more) of the following networks in the **networks** param, the form will approve cards whose number follows the network's card schema (and display the network's icon in the supported cards list, above the form):
 
 * visa
 * mastercard
@@ -63,23 +63,29 @@ Will display this form:
 
 The form communicates with the containing page using window.postMessage.
 
-Each message contains a `type` and `data` fields.
-
-Messages are differentiated by their `type`. The `data` contains additional data (such as card token, required iframe height, etc...).
+Each message contains a `type` ("submit", "resize",...) and `data` fields which contains additional data (such as card token, required iframe height, etc...).
 
 ### Events
 
 **submit**
 
-Fired after the user clicks the Submit button, the form approves the entered details and generates a token. That token, along with the users details is sent in the event's `data` object, see example below
+Fired after the user clicks the Submit button, the form approves the entered details and generates a token. 
+
+_Params:_
+
+* token - An object containing the generated token and the credit card details
 
 **resize**
 
-Fired after the component is mounted and computes its required height (useful when you want to display the form in its entirety, losing the scrollbar). See example below to learn how to extract the required height.
+Fired after the component is mounted and computes its required height (useful when you want to display the form in its entirety, losing the scrollbar).
+
+_Params:_
+
+* height - The form's height
 
 **close**
 
-Altough the form does not display a "Cancel" button, we will sometimes want to allow the users to close the form by clicking the Esc button (while the form holds the window's focus). The "close" event is fired when this happens.
+Although the form does not display a "Cancel" button, we will sometimes want to allow the users to close it by clicking the Esc button (while the form owns the window's focus). The "close" event is fired when this happens.
 
 Note that nothing else happens (the forms doesn't unmount itself, the fields won't become disabled, etc...). This event is only here to let the containing window know that the user clicked Esc.
 
